@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VJUEGX: descubre videojuegos, noticias, reseñas y novedades del mundo gaming.">
+  <title>VJUEGX | Tu mundo de videojuegos</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #090a10;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      height: 75px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #10111a;
+      border-bottom: 1px solid #252638;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #a78bfa;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #c4c4d4;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #a78bfa;
+    }
+
+    .hero {
+      min-height: 440px;
+      padding: 100px 8%;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(ellipse at 75% 40%, #5630a566, transparent 45%),
+        linear-gradient(120deg, #11121e, #171329, #090a10);
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .tag {
+      color: #a78bfa;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(45px, 7vw, 76px);
+      margin: 20px 0;
+      line-height: 1.05;
+    }
+
+    h1 span {
+      color: #a78bfa;
+    }
+
+    .hero p {
+      color: #b8b8c8;
+      line-height: 1.8;
+      max-width: 500px;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 25px;
+      background: #8055e9;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: #a78bfa;
+      transform: translateY(-3px);
+    }
+
+    main {
+      padding: 55px 7%;
+    }
+
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #9292a5;
+      margin-bottom: 25px;
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    input, select {
+      padding: 13px;
+      border: 1px solid #333349;
+      background: #151622;
+      color: white;
+      border-radius: 7px;
+      outline: none;
+    }
+
+    input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .game {
+      background: #151622;
+      border: 1px solid #292a3b;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .game:hover {
+      transform: translateY(-6px);
+      border-color: #946cf3;
+    }
+
+    .cover {
+      height: 165px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 55px;
+    }
+
+    .purple { background: linear-gradient(135deg, #512c8a, #17132e); }
+    .blue { background: linear-gradient(135deg, #12547a, #111b35); }
+    .red { background: linear-gradient(135deg, #8b303d, #27101b); }
+    .green { background: linear-gradient(135deg, #22634a, #101e23); }
+    .orange { background: linear-gradient(135deg, #9b5825, #271629); }
+    .pink { background: linear-gradient(135deg, #8b347e, #251432); }
+
+    .game-info {
+      padding: 18px;
+    }
+
+    .game-info h3 {
+      margin-bottom: 9px;
+    }
+
+    .game-info p {
+      color: #a5a5b6;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .category {
+      display: inline-block;
+      margin-top: 14px;
+      color: #b69aff;
+      font-size: 12px;
+    }
+
+    .news {
+      margin-top: 75px;
+      padding: 35px;
+      border: 1px solid #302748;
+      border-radius: 12px;
+      background: linear-gradient(120deg, #211735, #11121c);
+    }
+
+    .news p {
+      color: #b8b8c8;
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+
+    footer {
+      padding: 35px 7%;
+      text-align: center;
+      color: #77778b;
+      border-top: 1px solid #242435;
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 75px 7%;
+      }
+
+      main {
+        padding: 40px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">VJUEGX.</div>
+
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#juegos">Videojuegos</a>
+      <a href="#noticias">Noticias</a>
+      <a href="#acerca">Acerca de</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="tag">BIENVENIDO A VJUEGX</div>
+
+      <h1>ENTRA A TU<br><span>MUNDO GAMING.</span></h1>
+
+      <p>
+        Descubre nuevos mundos, explora videojuegos,
+        conoce las últimas novedades y encuentra
+        tu próxima aventura.
+      </p>
+
+      <a href="#juegos" class="button">EXPLORAR JUEGOS →</a>
+    </div>
+  </section>
+
+  <main>
+
+    <section id="juegos">
+      <h2 class="section-title">Juegos destacados</h2>
+      <p class="subtitle">
+        Descubre algunos de los universos que te esperan.
+      </p>
+
+      <div class="tools">
+        <input
+          type="text"
+          id="search"
+          placeholder="Buscar un videojuego..."
+        >
+
+        <select id="filter">
+          <option value="Todos">Todos los géneros</option>
+          <option value="Acción">Acción</option>
+          <option value="Aventura">Aventura</option>
+          <option value="Terror">Terror</option>
+          <option value="RPG">RPG</option>
+        </select>
+      </div>
+
+      <div class="games" id="games">
+
+        <article class="game" data-category="Aventura">
+          <div class="cover purple">⚔️</div>
+          <div class="game-info">
+            <h3>Hollow Knight</h3>
+            <p>Explora un misterioso reino subterráneo.</p>
+            <span class="category">AVENTURA</span>
+          </div>
+        </article>
+
+        <article class="game" data-category="Acción">
+          <div class="cover blue">🚀</div>
+          <div class="game-info">
+            <h3>Cyberpunk 2077</h3>
+            <p>Descubre una ciudad futurista llena de peligros.</p>
+            <span class="category">ACCIÓN</span>
+          </div>
+        </article>
+
+        <article class="game" data-category="Terror">
+          <div class="cover red">👁️</div>
+          <div class="game-info">
+            <h3>Resident Evil</h3>
+            <p>Sobrevive a una pesadilla aterradora.</p>
+            <span class="category">TERROR</span>
+          </div>
+        </article>
+
+        <article class="game" data-category="RPG">
+          <div class="cover green">🐉</div>
+          <div class="game-info">
+            <h3>Elden Ring</h3>
+            <p>Conquista un mundo fantástico y peligroso.</p>
+            <span class="category">RPG</span>
+          </div>
+        </article>
+
+        <article class="game" data-category="Aventura">
+          <div class="cover orange">🗡️</div>
+          <div class="game-info">
+            <h3>The Legend of Zelda</h3>
+            <p>Vive una aventura llena de secretos.</p>
+            <span class="category">AVENTURA</span>
+          </div>
+        </article>
+
+        <article class="game" data-category="Acción">
+          <div class="cover pink">🔥</div>
+          <div class="game-info">
+            <h3>God of War</h3>
+            <p>Enfrenta criaturas de la mitología nórdica.</p>
+            <span class="category">ACCIÓN</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="news" id="noticias">
+      <div class="tag">ACTUALIDAD GAMING</div>
+      <h2>El mundo de los videojuegos nunca se detiene.</h2>
+      <p>
+        Próximamente encontrarás aquí noticias,
+        lanzamientos, análisis y novedades del mundo gaming.
+      </p>
+    </section>
+
+    <section class="news" id="acerca">
+      <div class="tag">SOBRE NOSOTROS</div>
+      <h2>Esto es VJUEGX.</h2>
+      <p>
+        Un espacio creado para descubrir, explorar
+        y disfrutar el universo de los videojuegos.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 VJUEGX. Todos los derechos reservados.
+    <p>Tu mundo. Tus juegos. Tu aventura.</p>
+  </footer>
+
+  <script>
+    const search = document.getElementById("search");
+    const filter = document.getElementById("filter");
+    const games = document.querySelectorAll(".game");
+
+    function updateGames() {
+      const term = search.value.toLowerCase();
+      const category = filter.value;
+
+      games.forEach(game => {
+        const name = game.querySelector("h3").textContent.toLowerCase();
+        const gameCategory = game.dataset.category;
+
+        const matchesName = name.includes(term);
+        const matchesCategory =
+          category === "Todos" || category === gameCategory;
+
+        game.style.display =
+          matchesName && matchesCategory ? "" : "none";
+      });
+    }
+
+    search.addEventListener("input", updateGames);
+    filter.addEventListener("change", updateGames);
+  </script>
+
+</body>
+</html>
